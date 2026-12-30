@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="254" viewBox="0 0 900 254">
+<title>浅盘、壶、深碗</title>
+<defs>
+ <linearGradient id="jade" x2="0.2" y2="1"><stop stop-color="#e4f8e9"/><stop offset="1" stop-color="#79bdb1"/></linearGradient>
+ <linearGradient id="sky" x2="0.25" y2="1"><stop stop-color="#f2fbff"/><stop offset="1" stop-color="#93c4df"/></linearGradient>
+ <linearGradient id="honey" x2="0.2" y2="1"><stop stop-color="#fff4cf"/><stop offset="1" stop-color="#ffc373"/></linearGradient>
+</defs>
+<rect width="900" height="254" rx="28" fill="#fff1d7"/>
+<g fill="#ead7b2"><ellipse cx="158" cy="203" rx="119" ry="10"/><ellipse cx="464" cy="205" rx="114" ry="12"/><ellipse cx="746" cy="203" rx="115" ry="11"/></g>
+<g stroke="#235064" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M93 177v19Q155 207 225 196v-19" fill="#8cbea5"/>
+ <path d="M24 135Q56 191 157 191Q261 191 293 135" fill="url(#jade)"/>
+ <ellipse cx="158" cy="135" rx="135" ry="27" fill="#d8f2da"/>
+ <ellipse cx="158" cy="139" rx="99" ry="14" fill="#b1dfcd" stroke="#68a69b" stroke-width="3"/>
+ <path d="M403 172Q354 156 331 93L312 74L342 72Q372 116 411 111" fill="url(#sky)"/>
+ <path d="M540 98C630 21 623 177 535 175L526 157C591 159 596 71 539 126Z" fill="#abcfdf"/>
+ <path d="M406 79C352 112 353 181 420 199Q464 210 518 198C577 163 561 112 517 79Z" fill="url(#sky)"/>
+ <path d="M401 80Q459 24 524 80Q469 96 401 80Z" fill="#f7fbf7"/>
+ <circle cx="462" cy="45" r="13" fill="#83b2cc"/>
+ <path d="M389 118Q460 138 542 118M398 166Q460 182 535 166" fill="none" stroke="#4085ab" stroke-width="4"/>
+ <path d="M708 174v23Q746 205 784 197v-23" fill="#ecac63"/>
+ <path d="M621 91Q651 193 746 193Q839 193 871 91" fill="url(#honey)"/>
+ <ellipse cx="746" cy="91" rx="125" ry="26" fill="#ffe4aa"/>
+ <path d="M641 94Q739 65 850 94" stroke="#dba15d" fill="none" stroke-width="3"/>
+ <path d="M650 126Q737 167 841 126" stroke="#fdf7da" stroke-width="8" fill="none"/>
+</g>
+<g fill="#f8fdf5"><ellipse cx="400" cy="140" rx="9" ry="17"/><ellipse cx="676" cy="150" rx="6" ry="10" transform="rotate(-40 676 150)"/></g>
+</svg>

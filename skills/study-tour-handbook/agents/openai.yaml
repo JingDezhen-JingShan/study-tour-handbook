@@ -1,0 +1,4 @@
+interface:
+  display_name: "研学手册设计"
+  short_description: "把路线、课件和展品变成适龄的学生任务、教师提示与可打印手册"
+  default_prompt: "请用 $study-tour-handbook 把我的活动大纲设计成儿童研学手册，并配套同编号的教师带队说明。"

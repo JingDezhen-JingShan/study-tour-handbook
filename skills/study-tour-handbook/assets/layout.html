@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title · $mode</title>
+<style>
+@page{size:$paper;margin:$margin}
+*{box-sizing:border-box}body{margin:0;background:#e5ecea;color:#213e54;font:11.5pt/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.c0{--ink:#225e88;--wash:#dceff9}.c1{--ink:#156753;--wash:#d6f3e8}.c2{--ink:#965212;--wash:#ffebbd}.c3{--ink:#a73e38;--wash:#ffe0d6}
+.sheet{width:148mm;height:209.8mm;margin:6mm auto;padding:9mm 10mm;display:flex;flex-direction:column;gap:3.3mm;break-after:page;background:linear-gradient(var(--wash),#fffcf5 53mm,#fffcf5);box-shadow:0 2px 12px #20384820}
+.sheet:last-child{break-after:auto}
+.sheet>*{flex:none}header,nav,footer,.choices{display:flex;align-items:center}
+header{justify-content:space-between;color:var(--ink);font-size:10.5pt;letter-spacing:.45mm}
+nav{gap:2mm;flex-wrap:wrap;color:#365568;font-size:9.5pt}
+nav span{flex:1;border-radius:8mm;text-align:center;padding:1mm;background:#fff9}
+.active{background:var(--ink);color:white;font-weight:bold}
+h1,h2,p,figure{margin:0}
+h1{font-size:19pt;line-height:1.4;color:#1f4c70}
+.sheet h1{width:fit-content;background:linear-gradient(transparent 68%,#ffe195 68% 90%,transparent 90%)}
+main{display:flex;flex-direction:column;gap:3.4mm}
+h2{font-size:11.5pt;line-height:1.55;color:var(--ink)}
+figure img{display:block;width:100%;height:36mm;object-fit:contain}
+figcaption{text-align:center;margin-top:1mm;color:#495f70;font-size:9pt}
+.choices{gap:2mm;flex-wrap:wrap;margin-top:2mm}
+.choices span{background:var(--wash);padding:1.6mm 5mm;border-radius:3mm;font-weight:bold;color:var(--ink)}
+.draw{border:.35mm solid var(--ink);background:white;border-radius:3mm;margin-top:2mm}
+.line{height:10mm;border-bottom:.25mm solid #6b8b9d}
+footer{margin-top:auto;background:#ffefc5;border-radius:3mm;color:#67401e;padding:2.8mm;gap:3mm;font-size:10.5pt}
+footer b{flex:none;padding-right:2.5mm;border-right:.35mm solid #c18847}
+.teacher{background:white;max-width:46em;margin:auto;padding:5vw}
+article{border-top:1mm solid var(--ink);margin-top:5mm;padding-top:3mm;break-inside:avoid}
+article h2{font-size:13pt}dl{display:grid;grid-template-columns:3em auto;gap:1.5mm;margin:2mm 0}dt{font-weight:bold;color:var(--ink)}dd{margin:0}
+aside{position:sticky;top:0;z-index:1;background:#153c51;color:white;padding:9px;text-align:center;font-size:10pt}
+aside.warn{background:#a12020}
+@media print{aside{display:none}body{background:white}.sheet{margin:0;box-shadow:none}.teacher{padding:0;max-width:none;font-size:10.5pt;line-height:1.45}.teacher article{margin-top:3.5mm;padding-top:2mm}.teacher h1{font-size:17pt}.teacher h2{font-size:12pt}.teacher dl{gap:1mm;margin:1mm 0}}
+</style></head>
+<body class="$mode"><aside hidden></aside>
+$content
+<script>
+function inspectPages(){
+ const pages=Array.from(document.querySelectorAll('.sheet'));
+ if(!pages.length)return;
+ const bad=pages.flatMap((page,i)=>{
+  const bounds=page.getBoundingClientRect();
+  const bottom=page.querySelector("footer").getBoundingClientRect().bottom;
+  const pad=parseFloat(getComputedStyle(page).paddingBottom);
+  return bottom>bounds.bottom-pad+1 || page.scrollWidth>page.clientWidth+1 ||
+   Array.from(page.querySelectorAll("img")).some(img=>!img.naturalWidth) ? [i+1]:[];
+ });
+ const note=document.querySelector("aside");
+ note.hidden=false;
+ note.className=bad.length?"warn":"";
+ note.textContent=bad.length?"第 "+bad.join("、")+" 页内容过长或图片异常，请检查后再打印。":"A5 阅读版 · 打印前预览每一页，关闭浏览器页眉页脚，开启背景图形。";
+}
+window.addEventListener("load",()=>document.fonts.ready.then(inspectPages));
+window.addEventListener("resize",inspectPages);
+</script></body></html>
